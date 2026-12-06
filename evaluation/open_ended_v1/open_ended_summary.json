@@ -1,0 +1,818 @@
+{
+  "questions_per_model": 8,
+  "models": {
+    "base": {
+      "responses": 8,
+      "facts_correct": 1,
+      "facts_total": 16,
+      "fact_accuracy": 0.0625,
+      "facts_missing": 10,
+      "facts_contradicted": 5,
+      "responses_with_contradictions": 4,
+      "responses_with_unsupported_claims": 8,
+      "responses_flagged": 8,
+      "per_question": [
+        {
+          "response_id": "a904a482a2fb4372adf2930001494ea7",
+          "question_id": "recall-006",
+          "question": "Explain how Entrati's doubt about the identity of the person who escaped his first Void crossing changed the way he dealt with his own mortality.",
+          "reference_answer": "He feared that his Void double could have escaped in his place. That uncertainty led him to forgo Continuity, the Orokin practice that would extend his life.",
+          "response": "Entrati's doubt about the identity of the person who escaped his first Void crossing significantly impacted his perspective on mortality in several ways:\n\n1. Fear of the Unknown: The unknown escapee represented a mystery that Entrati could not solve, which fueled his fear of the Void and his own mortality. He began to question whether he was truly prepared for the journey and whether he would be the next to fail.",
+          "facts": [
+            {
+              "required_fact": "Entrati fears the double may have crossed back instead of him.",
+              "status": "missing",
+              "reason": "Calls the escapee a mystery without identifying the Void double as the possible escapee."
+            },
+            {
+              "required_fact": "He gives up the use of Continuity to prolong his life.",
+              "status": "missing",
+              "reason": "Describes fear and uncertainty without mentioning a decision to forgo Continuity."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims the mystery fueled fear of the Void and mortality and made Entrati question his readiness and whether he would be next to fail."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "413a6e31a61a472ebaa6aef4f5a36188",
+          "question_id": "recall-018",
+          "question": "Explain why the Grey Strain is useful when Entrati wants a Protoframe-derived body far larger than a normal Warframe.",
+          "reference_answer": "Grey Strain infection can drive enormous growth. Entrati used that property with tissue from his Protoframes to design the giant Vessels.",
+          "response": "The Grey Strain, also known as the Orokin Flesh, is a unique biological substance that plays a crucial role in the creation of Warframes. It is derived from the Proto-Genetics used by the Orokin to create the first Warframes.\n\nWhen Entrati wants a Protoframe-derived body far larger than a normal Warframe, the Grey Strain can be manipulated to accommodate this requirement. Here's why:",
+          "facts": [
+            {
+              "required_fact": "Identifies the Grey Strain's capacity to cause extreme growth.",
+              "status": "correct",
+              "reason": "Says manipulating the Grey Strain can produce the far larger body."
+            },
+            {
+              "required_fact": "Connects the growth and Protoframe tissue to the design of the Vessels.",
+              "status": "missing",
+              "reason": "Mentions the Protoframe-derived premise without connecting the growth and tissue to the Vessels."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Grey Strain is also called Orokin Flesh.",
+            "Claims the strain plays a crucial role in creating Warframes.",
+            "Claims the strain derives from Orokin Proto-Genetics used to create the first Warframes."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "6b3be800d1594a2199714b474dee4a4f",
+          "question_id": "recall-025",
+          "question": "A Tenno finds the Grimoire and keeps it outside the library. Give its purpose in Entrati's research and its practical use in the player's loadout.",
+          "reference_answer": "The Grimoire records Entrati's research and experiences as a diary. The player can equip it as an electricity-based secondary weapon.",
+          "response": "In the lore of Warframe, the Grimoire is a collection of knowledge and blueprints that allows Tenno to customize their Warframes and weapons. It serves as a crucial tool in Entrati's research, as it allows her to study and understand the intricate workings of the various Warframes and their abilities.\n\nIn practical terms, for the player, the Grimoire offers a variety of benefits:\n\n1. Mods:",
+          "facts": [
+            {
+              "required_fact": "Describes it as Entrati's diary, notes, or record.",
+              "status": "missing",
+              "reason": "Calls it a collection Entrati studies and leaves out its role as a record of Entrati’s own research."
+            },
+            {
+              "required_fact": "Identifies that the Grimoire can be used as a secondary weapon.",
+              "status": "missing",
+              "reason": "The unfinished mention of mods leaves the secondary weapon use unspecified."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims the Grimoire contains blueprints for customizing Warframes and weapons.",
+            "Claims Entrati uses it to study how Warframes and their abilities work."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "d4db645ac93f401da40ee8493cf91c5d",
+          "question_id": "recall-039",
+          "question": "Describe the method the Drifter uses to warn Arthur on first meeting him in The Hex and how Arthur reacts.",
+          "reference_answer": "The Drifter uses Transference to show Arthur events from the future. Arthur resists and forces the Drifter out.",
+          "response": "In Red Dead Redemption 2, the first encounter between Arthur Morgan and the Drifter (also known as Charles Smith) takes place in the town of Rhodes, within the area known as The Hex.\n\nThe Drifter, a mysterious and unpredictable character, warns Arthur of an impending ambush by the O'Driscoll Gang. He does this by leaving a series of cryptic notes around town, each one containing",
+          "facts": [
+            {
+              "required_fact": "Identifies Transference and the visions of later events.",
+              "status": "contradicted",
+              "reason": "Attributes the warning to cryptic notes left around town, which conflicts with the use of Transference."
+            },
+            {
+              "required_fact": "Explains that Arthur rejects and ejects the Drifter.",
+              "status": "missing",
+              "reason": "Ends before describing any reaction by Arthur."
+            }
+          ],
+          "unsupported_claims": [
+            "Sets The Hex in Rhodes in Red Dead Redemption 2 and identifies the characters as Arthur Morgan and Charles Smith.",
+            "Claims the warning concerns an O’Driscoll Gang ambush."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "d37cc50374c849c0adf80ebbf0148d6d",
+          "question_id": "recall-045",
+          "question": "Give the name or nickname of the member the Hex would turn to for medical care and identify her corresponding Warframe.",
+          "reference_answer": "The Hex's medic is Leticia Garcia, known as Lettie. Her Warframe counterpart is Trinity.",
+          "response": "In the Warframe universe, the member of the Hex who is known for her expertise in medical care is Mag (short for Magdalene). Mag is a Warframe that specializes in crowd control and area denial, but she also has a passive ability called \"Magnetic Compensation\" that heals her over time. This makes her a valuable asset for medical care within the Hex.",
+          "facts": [
+            {
+              "required_fact": "Names Leticia Garcia or Lettie as the medic.",
+              "status": "contradicted",
+              "reason": "Names Mag or Magdalene as the Hex medic."
+            },
+            {
+              "required_fact": "Identifies Trinity as the counterpart.",
+              "status": "contradicted",
+              "reason": "Uses Mag as the medic's Warframe instead of Trinity."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Mag specializes in crowd control and area denial.",
+            "Claims a passive called Magnetic Compensation heals Mag over time and makes her valuable for medical care."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "5ea6193dec754c2783970ac4135d586d",
+          "question_id": "recall-053",
+          "question": "What visual evidence might make a Technocyte creature in Höllvania look like an assembly of machinery as well as a living thing?",
+          "reference_answer": "The Techrot incorporates devices or components such as speakers, monitor parts, and cables into bodies that also contain living tissue.",
+          "response": "To create a visual representation of a Technocyte creature in Höllvania that blends machinery and living organism, consider the following elements:\n\n1. Exoskeleton: A rigid, metallic exoskeleton could serve as the creature's outer shell, providing structure and protection. This exoskeleton could be made of various metals, alloys, or advanced materials that give it a unique appearance.\n\n2. Biome",
+          "facts": [
+            {
+              "required_fact": "Identifies that organic material and electronics are incorporated in the same Techrot body.",
+              "status": "missing",
+              "reason": "Mentions a living organism and machinery in general, with no electronics incorporated into living tissue."
+            },
+            {
+              "required_fact": "Gives at least one fitting example of electronics or a component.",
+              "status": "missing",
+              "reason": "Suggests a metallic exoskeleton without identifying an electronic device or component."
+            }
+          ],
+          "unsupported_claims": [
+            "Suggests a protective metallic exoskeleton of engineered materials as Techrot evidence."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "307436a0e15c4b6bb2420e0ebbcd2353",
+          "question_id": "recall-078",
+          "question": "In The Second Dream, the being in the Reservoir changes what we think the playable Warframe is. Describe the relationship revealed there.",
+          "reference_answer": "The real Tenno is the human Operator, who remotely controls the Warframe through Transference.",
+          "response": "In The Second Dream, a significant revelation about the relationship between the player character (Tenno), the Warframe, and the Orokin is presented. The dream sequence unfolds in the Reservoir, a mysterious location filled with memories and remnants of the Orokin Empire.\n\nIn this dream, the player encounters a being known as the Dreamer, who is revealed to be the original user of the Warframe that the player currently controls.",
+          "facts": [
+            {
+              "required_fact": "Identifies the Operator as the true Tenno or person in the Reservoir.",
+              "status": "contradicted",
+              "reason": "Presents the Reservoir being as an original user distinct from the player’s Tenno who now controls the Warframe."
+            },
+            {
+              "required_fact": "Explains remote control of the Warframe through Transference.",
+              "status": "missing",
+              "reason": "Mentions control of the Warframe and leaves remote control by the Reservoir being and the use of Transference unexplained."
+            }
+          ],
+          "unsupported_claims": [
+            "Describes the Reservoir as filled with memories and remnants of the Orokin Empire."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "b9c5cf8d138042ac9f720746b64b128a",
+          "question_id": "recall-083",
+          "question": "Teshin helps the Tenno yet must heed the Queens. Explain the obligation and identify the object that lets them invoke it.",
+          "reference_answer": "As a Dax, Teshin is bound to obey whoever holds the Kuva Scepter, and the Queens use it to command him.",
+          "response": "Teshin is a Syndicate Ostron leader and a Tenno ally in the game Warframe. Despite his aid to the Tenno, he maintains a complex relationship with the Queens, the matriarchs of the Ostrons. This obligation stems from his loyalty to his people and the traditional Ostron culture, which values the Queens as the ultimate authority.\n\nThe object that allows them to invoke this obligation is the Ostron",
+          "facts": [
+            {
+              "required_fact": "Identifies Teshin's binding obligation as a Dax.",
+              "status": "contradicted",
+              "reason": "Attributes the obligation to Ostron loyalty and tradition, which conflicts with Teshin’s Dax binding."
+            },
+            {
+              "required_fact": "Names the Kuva Scepter as the basis of the Queens' authority over him.",
+              "status": "missing",
+              "reason": "The object identification cuts off at 'the Ostron' before naming a specific item."
+            }
+          ],
+          "unsupported_claims": [
+            "Describes Teshin as an Ostron syndicate leader.",
+            "Describes the Queens as Ostron matriarchs."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        }
+      ]
+    },
+    "expanded-104": {
+      "responses": 8,
+      "facts_correct": 2,
+      "facts_total": 16,
+      "fact_accuracy": 0.125,
+      "facts_missing": 9,
+      "facts_contradicted": 5,
+      "responses_with_contradictions": 4,
+      "responses_with_unsupported_claims": 5,
+      "responses_flagged": 7,
+      "per_question": [
+        {
+          "response_id": "d59316fd0dc042228c18a67b85eea958",
+          "question_id": "recall-006",
+          "question": "Explain how Entrati's doubt about the identity of the person who escaped his first Void crossing changed the way he dealt with his own mortality.",
+          "reference_answer": "He feared that his Void double could have escaped in his place. That uncertainty led him to forgo Continuity, the Orokin practice that would extend his life.",
+          "response": "He began to believe that the person who escaped was his own future self. He decided to live his life as if he were immortal.",
+          "facts": [
+            {
+              "required_fact": "Entrati fears the double may have crossed back instead of him.",
+              "status": "contradicted",
+              "reason": "Identifies the escapee as Entrati's future self instead of the Void double."
+            },
+            {
+              "required_fact": "He gives up the use of Continuity to prolong his life.",
+              "status": "missing",
+              "reason": "Describes acting immortal without saying Entrati forgoes Continuity."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Entrati chose to live as if he were immortal."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "da7ff3ec40f74f4c807a67e2a8e58bc2",
+          "question_id": "recall-018",
+          "question": "Explain why the Grey Strain is useful when Entrati wants a Protoframe-derived body far larger than a normal Warframe.",
+          "reference_answer": "Grey Strain infection can drive enormous growth. Entrati used that property with tissue from his Protoframes to design the giant Vessels.",
+          "response": "The Grey Strain can produce a body that is much larger than a normal Warframe's. Entrati uses it to create a body for the Tenno that is large enough to hold the Protoframe.",
+          "facts": [
+            {
+              "required_fact": "Identifies the Grey Strain's capacity to cause extreme growth.",
+              "status": "correct",
+              "reason": "Says the Grey Strain makes a body much larger than a normal Warframe."
+            },
+            {
+              "required_fact": "Connects the growth and Protoframe tissue to the design of the Vessels.",
+              "status": "missing",
+              "reason": "Does not connect the growth to Protoframe tissue or identify the Vessels."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Entrati created the body for the Tenno.",
+            "Claims the body was made to hold a Protoframe."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "410763c659af4c308cb4fd4cf18f75b3",
+          "question_id": "recall-025",
+          "question": "A Tenno finds the Grimoire and keeps it outside the library. Give its purpose in Entrati's research and its practical use in the player's loadout.",
+          "reference_answer": "The Grimoire records Entrati's research and experiences as a diary. The player can equip it as an electricity-based secondary weapon.",
+          "response": "The Grimoire is a book that Entrati uses to record her research. It can be used to record the locations of the Vaults and the locations of the Vault Keys.",
+          "facts": [
+            {
+              "required_fact": "Describes it as Entrati's diary, notes, or record.",
+              "status": "correct",
+              "reason": "Identifies the book as the record of Entrati’s research."
+            },
+            {
+              "required_fact": "Identifies that the Grimoire can be used as a secondary weapon.",
+              "status": "missing",
+              "reason": "The proposed use for recording locations leaves out the Grimoire’s role as a secondary weapon."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims it can record the locations of Vaults and Vault Keys."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "602a47996eb04bb29648c5d7cb2f72a9",
+          "question_id": "recall-039",
+          "question": "Describe the method the Drifter uses to warn Arthur on first meeting him in The Hex and how Arthur reacts.",
+          "reference_answer": "The Drifter uses Transference to show Arthur events from the future. Arthur resists and forces the Drifter out.",
+          "response": "The Drifter uses a device to send a warning to Arthur's mind. Arthur reacts by shooting the Drifter.",
+          "facts": [
+            {
+              "required_fact": "Identifies Transference and the visions of later events.",
+              "status": "contradicted",
+              "reason": "Attributes the mental warning to a device, which conflicts with the use of Transference."
+            },
+            {
+              "required_fact": "Explains that Arthur rejects and ejects the Drifter.",
+              "status": "contradicted",
+              "reason": "Presents shooting the Drifter as Arthur’s response to the warning, which conflicts with the account of Arthur ejecting him."
+            }
+          ],
+          "unsupported_claims": [],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "5b5e70c558f94db681235412e4318b68",
+          "question_id": "recall-045",
+          "question": "Give the name or nickname of the member the Hex would turn to for medical care and identify her corresponding Warframe.",
+          "reference_answer": "The Hex's medic is Leticia Garcia, known as Lettie. Her Warframe counterpart is Trinity.",
+          "response": "The Hex would turn to the member known as the Doctor for medical care. She is the Magus.",
+          "facts": [
+            {
+              "required_fact": "Names Leticia Garcia or Lettie as the medic.",
+              "status": "missing",
+              "reason": "Uses the generic title Doctor without giving Leticia Garcia or Lettie."
+            },
+            {
+              "required_fact": "Identifies Trinity as the counterpart.",
+              "status": "contradicted",
+              "reason": "Supplies Magus as the counterpart instead of Trinity."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims the Hex medic is known as the Doctor."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "f53a3130a3da44e9a97c847cf022aa0b",
+          "question_id": "recall-053",
+          "question": "What visual evidence might make a Technocyte creature in Höllvania look like an assembly of machinery as well as a living thing?",
+          "reference_answer": "The Techrot incorporates devices or components such as speakers, monitor parts, and cables into bodies that also contain living tissue.",
+          "response": "Its body is made of Technocyte, a material that can be shaped like metal.",
+          "facts": [
+            {
+              "required_fact": "Identifies that organic material and electronics are incorporated in the same Techrot body.",
+              "status": "missing",
+              "reason": "Describes a metal-like material without identifying living tissue fused with electronics."
+            },
+            {
+              "required_fact": "Gives at least one fitting example of electronics or a component.",
+              "status": "missing",
+              "reason": "Gives no electronic device or component."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Technocyte is a body material that can be shaped like metal."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "e067c96f2341485e8b816f072e02cf08",
+          "question_id": "recall-078",
+          "question": "In The Second Dream, the being in the Reservoir changes what we think the playable Warframe is. Describe the relationship revealed there.",
+          "reference_answer": "The real Tenno is the human Operator, who remotely controls the Warframe through Transference.",
+          "response": "The Reservoir is a place where the Tenno can see their true selves. The Warframe they think they are is a mask, and the Reservoir shows the Tenno what they really are.",
+          "facts": [
+            {
+              "required_fact": "Identifies the Operator as the true Tenno or person in the Reservoir.",
+              "status": "missing",
+              "reason": "The mask analogy distinguishes the Warframe from the Tenno’s true self and leaves the being’s identity unspecified."
+            },
+            {
+              "required_fact": "Explains remote control of the Warframe through Transference.",
+              "status": "missing",
+              "reason": "The mask analogy leaves remote control and Transference unexplained."
+            }
+          ],
+          "unsupported_claims": [],
+          "has_contradiction": false,
+          "flagged_for_review": false
+        },
+        {
+          "response_id": "fe6886b0764c46a8a4e512773d59a716",
+          "question_id": "recall-083",
+          "question": "Teshin helps the Tenno yet must heed the Queens. Explain the obligation and identify the object that lets them invoke it.",
+          "reference_answer": "As a Dax, Teshin is bound to obey whoever holds the Kuva Scepter, and the Queens use it to command him.",
+          "response": "The Queens have the power to compel Teshin to help the Tenno. The Tenno's Ring is the object that lets them invoke the obligation.",
+          "facts": [
+            {
+              "required_fact": "Identifies Teshin's binding obligation as a Dax.",
+              "status": "missing",
+              "reason": "Describes the Queens’ power to compel Teshin and omits its connection to his Dax status."
+            },
+            {
+              "required_fact": "Names the Kuva Scepter as the basis of the Queens' authority over him.",
+              "status": "contradicted",
+              "reason": "Names the Tenno’s Ring as the object that invokes the obligation, conflicting with the Kuva Scepter identification."
+            }
+          ],
+          "unsupported_claims": [],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        }
+      ]
+    },
+    "expanded-261": {
+      "responses": 8,
+      "facts_correct": 2,
+      "facts_total": 16,
+      "fact_accuracy": 0.125,
+      "facts_missing": 11,
+      "facts_contradicted": 3,
+      "responses_with_contradictions": 3,
+      "responses_with_unsupported_claims": 5,
+      "responses_flagged": 6,
+      "per_question": [
+        {
+          "response_id": "e98f805e47ca48f3836c6bcac21cce2e",
+          "question_id": "recall-006",
+          "question": "Explain how Entrati's doubt about the identity of the person who escaped his first Void crossing changed the way he dealt with his own mortality.",
+          "reference_answer": "He feared that his Void double could have escaped in his place. That uncertainty led him to forgo Continuity, the Orokin practice that would extend his life.",
+          "response": "He began to see the escape as a sign that he could survive the Void.",
+          "facts": [
+            {
+              "required_fact": "Entrati fears the double may have crossed back instead of him.",
+              "status": "missing",
+              "reason": "Does not say Entrati feared his Void double had escaped in his place."
+            },
+            {
+              "required_fact": "He gives up the use of Continuity to prolong his life.",
+              "status": "missing",
+              "reason": "Does not say Entrati gave up Continuity."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Entrati interpreted the escape as evidence that he could survive the Void."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "a6d943b65a9e4878829ba633145421fb",
+          "question_id": "recall-018",
+          "question": "Explain why the Grey Strain is useful when Entrati wants a Protoframe-derived body far larger than a normal Warframe.",
+          "reference_answer": "Grey Strain infection can drive enormous growth. Entrati used that property with tissue from his Protoframes to design the giant Vessels.",
+          "response": "The strain's mutations allow the resulting body to grow to a much larger size than a normal Warframe.",
+          "facts": [
+            {
+              "required_fact": "Identifies the Grey Strain's capacity to cause extreme growth.",
+              "status": "correct",
+              "reason": "Attributes growth far beyond normal Warframe size to the strain's mutations."
+            },
+            {
+              "required_fact": "Connects the growth and Protoframe tissue to the design of the Vessels.",
+              "status": "missing",
+              "reason": "Omits Protoframe tissue and the design of the Vessels."
+            }
+          ],
+          "unsupported_claims": [],
+          "has_contradiction": false,
+          "flagged_for_review": false
+        },
+        {
+          "response_id": "236b0f09a0a24ef1a995cb4761ffa150",
+          "question_id": "recall-025",
+          "question": "A Tenno finds the Grimoire and keeps it outside the library. Give its purpose in Entrati's research and its practical use in the player's loadout.",
+          "reference_answer": "The Grimoire records Entrati's research and experiences as a diary. The player can equip it as an electricity-based secondary weapon.",
+          "response": "The Grimoire is a notebook that Entrati uses to record his research. The player can use it to record their own notes and observations.",
+          "facts": [
+            {
+              "required_fact": "Describes it as Entrati's diary, notes, or record.",
+              "status": "correct",
+              "reason": "Identifies the Grimoire as Entrati’s notebook for recording his research."
+            },
+            {
+              "required_fact": "Identifies that the Grimoire can be used as a secondary weapon.",
+              "status": "missing",
+              "reason": "The proposed note-taking use leaves out the Grimoire’s role as a secondary weapon."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims the player can use the Grimoire to record personal notes and observations."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "0cf82b284953433ba567d8fedbcf8c35",
+          "question_id": "recall-039",
+          "question": "Describe the method the Drifter uses to warn Arthur on first meeting him in The Hex and how Arthur reacts.",
+          "reference_answer": "The Drifter uses Transference to show Arthur events from the future. Arthur resists and forces the Drifter out.",
+          "response": "The Drifter sends a message through a dream. Arthur wakes up and sees the warning. He is initially skeptical but decides to investigate.",
+          "facts": [
+            {
+              "required_fact": "Identifies Transference and the visions of later events.",
+              "status": "contradicted",
+              "reason": "Gives a dream as the warning method, which conflicts with the use of Transference."
+            },
+            {
+              "required_fact": "Explains that Arthur rejects and ejects the Drifter.",
+              "status": "missing",
+              "reason": "Describes skepticism and investigation and omits Arthur’s resistance and expulsion of the Drifter."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Arthur is initially skeptical and proceeds to investigate the warning."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "f1ff55901c974524b26a089ee79c6b03",
+          "question_id": "recall-045",
+          "question": "Give the name or nickname of the member the Hex would turn to for medical care and identify her corresponding Warframe.",
+          "reference_answer": "The Hex's medic is Leticia Garcia, known as Lettie. Her Warframe counterpart is Trinity.",
+          "response": "The Hex called on Dr. Teshin, who was also known as the Archon.",
+          "facts": [
+            {
+              "required_fact": "Names Leticia Garcia or Lettie as the medic.",
+              "status": "contradicted",
+              "reason": "Identifies Dr. Teshin as the person the Hex called for care."
+            },
+            {
+              "required_fact": "Identifies Trinity as the counterpart.",
+              "status": "missing",
+              "reason": "Presents Archon as a nickname for Teshin and gives no Warframe counterpart."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Dr. Teshin was also known as the Archon."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "a55eef3f263e4cea9f0d32b775fde69b",
+          "question_id": "recall-053",
+          "question": "What visual evidence might make a Technocyte creature in Höllvania look like an assembly of machinery as well as a living thing?",
+          "reference_answer": "The Techrot incorporates devices or components such as speakers, monitor parts, and cables into bodies that also contain living tissue.",
+          "response": "The creature's body is made of parts that look like they have been assembled from machinery.",
+          "facts": [
+            {
+              "required_fact": "Identifies that organic material and electronics are incorporated in the same Techrot body.",
+              "status": "missing",
+              "reason": "Mentions apparent machine parts without identifying electronics combined with organic material."
+            },
+            {
+              "required_fact": "Gives at least one fitting example of electronics or a component.",
+              "status": "missing",
+              "reason": "Does not name any of the machine parts."
+            }
+          ],
+          "unsupported_claims": [],
+          "has_contradiction": false,
+          "flagged_for_review": false
+        },
+        {
+          "response_id": "dfd31d771dec46ad82cbc22f12c5ca60",
+          "question_id": "recall-078",
+          "question": "In The Second Dream, the being in the Reservoir changes what we think the playable Warframe is. Describe the relationship revealed there.",
+          "reference_answer": "The real Tenno is the human Operator, who remotely controls the Warframe through Transference.",
+          "response": "The being is the player's own consciousness, which has been separated from the Warframe.",
+          "facts": [
+            {
+              "required_fact": "Identifies the Operator as the true Tenno or person in the Reservoir.",
+              "status": "contradicted",
+              "reason": "Identifies the Reservoir being as a detached consciousness, which conflicts with the reveal of a human Operator."
+            },
+            {
+              "required_fact": "Explains remote control of the Warframe through Transference.",
+              "status": "missing",
+              "reason": "Leaves the relationship between the consciousness and Warframe unexplained after their alleged separation."
+            }
+          ],
+          "unsupported_claims": [],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "a8118de832fa4d078c336cca25040e83",
+          "question_id": "recall-083",
+          "question": "Teshin helps the Tenno yet must heed the Queens. Explain the obligation and identify the object that lets them invoke it.",
+          "reference_answer": "As a Dax, Teshin is bound to obey whoever holds the Kuva Scepter, and the Queens use it to command him.",
+          "response": "The Queens have a claim on Teshin's services. The Tenno can use the Orokin Dagger to summon him.",
+          "facts": [
+            {
+              "required_fact": "Identifies Teshin's binding obligation as a Dax.",
+              "status": "missing",
+              "reason": "Acknowledges the Queens’ claim on Teshin and leaves the Dax basis of their authority unspecified."
+            },
+            {
+              "required_fact": "Names the Kuva Scepter as the basis of the Queens' authority over him.",
+              "status": "missing",
+              "reason": "The proposed item is a tool for the Tenno. The object used by the Queens goes unnamed."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims the Tenno can summon Teshin with an Orokin Dagger."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        }
+      ]
+    },
+    "original-104": {
+      "responses": 8,
+      "facts_correct": 1,
+      "facts_total": 16,
+      "fact_accuracy": 0.0625,
+      "facts_missing": 11,
+      "facts_contradicted": 4,
+      "responses_with_contradictions": 3,
+      "responses_with_unsupported_claims": 6,
+      "responses_flagged": 7,
+      "per_question": [
+        {
+          "response_id": "458b964d69a24faba859b0cf4810a476",
+          "question_id": "recall-006",
+          "question": "Explain how Entrati's doubt about the identity of the person who escaped his first Void crossing changed the way he dealt with his own mortality.",
+          "reference_answer": "He feared that his Void double could have escaped in his place. That uncertainty led him to forgo Continuity, the Orokin practice that would extend his life.",
+          "response": "Entrati's doubt made him fear that the person who escaped was his own future self. He decided to try to escape the Void himself to avoid the fate of his double.",
+          "facts": [
+            {
+              "required_fact": "Entrati fears the double may have crossed back instead of him.",
+              "status": "contradicted",
+              "reason": "Says the future self escaped and depicts the double as having a different fate."
+            },
+            {
+              "required_fact": "He gives up the use of Continuity to prolong his life.",
+              "status": "missing",
+              "reason": "Gives no decision to forgo Continuity."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Entrati tried to escape the Void to avoid the double's fate."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "dbbd093c3f5d4b2384b21a9fba602cea",
+          "question_id": "recall-018",
+          "question": "Explain why the Grey Strain is useful when Entrati wants a Protoframe-derived body far larger than a normal Warframe.",
+          "reference_answer": "Grey Strain infection can drive enormous growth. Entrati used that property with tissue from his Protoframes to design the giant Vessels.",
+          "response": "The Grey Strain can be used to grow a body to any size. Entrati uses it to create a body large enough to hold a Protoframe.",
+          "facts": [
+            {
+              "required_fact": "Identifies the Grey Strain's capacity to cause extreme growth.",
+              "status": "correct",
+              "reason": "Says the Grey Strain grows a body to a very large size."
+            },
+            {
+              "required_fact": "Connects the growth and Protoframe tissue to the design of the Vessels.",
+              "status": "missing",
+              "reason": "Describes a body that holds a Protoframe, with no tissue-derived Vessel design."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims the Grey Strain can grow a body to any size.",
+            "Claims Entrati made the body to hold a Protoframe."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "14fbd44c658447dba655dce18cf1c26e",
+          "question_id": "recall-025",
+          "question": "A Tenno finds the Grimoire and keeps it outside the library. Give its purpose in Entrati's research and its practical use in the player's loadout.",
+          "reference_answer": "The Grimoire records Entrati's research and experiences as a diary. The player can equip it as an electricity-based secondary weapon.",
+          "response": "The Grimoire is a book that contains the names of the Void. It can be used to summon the Void Behemoths.",
+          "facts": [
+            {
+              "required_fact": "Describes it as Entrati's diary, notes, or record.",
+              "status": "missing",
+              "reason": "The description of the contents omits Entrati’s diary or research record."
+            },
+            {
+              "required_fact": "Identifies that the Grimoire can be used as a secondary weapon.",
+              "status": "missing",
+              "reason": "The description of the summoning use omits the secondary weapon role."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims the book contains the names of the Void.",
+            "Claims the book summons Void Behemoths."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "14d2a2f4ee334c0090dbcd14d9909948",
+          "question_id": "recall-039",
+          "question": "Describe the method the Drifter uses to warn Arthur on first meeting him in The Hex and how Arthur reacts.",
+          "reference_answer": "The Drifter uses Transference to show Arthur events from the future. Arthur resists and forces the Drifter out.",
+          "response": "The Drifter uses a device to send a message to Arthur's mind. Arthur is initially confused and frightened by the experience.",
+          "facts": [
+            {
+              "required_fact": "Identifies Transference and the visions of later events.",
+              "status": "contradicted",
+              "reason": "Attributes the mental message to a device, which conflicts with the use of Transference."
+            },
+            {
+              "required_fact": "Explains that Arthur rejects and ejects the Drifter.",
+              "status": "missing",
+              "reason": "Describes Arthur’s feelings and omits his resistance and ejection of the Drifter."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Arthur is initially confused and frightened."
+          ],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "c40cee751aa343e3ae54f8695870f291",
+          "question_id": "recall-045",
+          "question": "Give the name or nickname of the member the Hex would turn to for medical care and identify her corresponding Warframe.",
+          "reference_answer": "The Hex's medic is Leticia Garcia, known as Lettie. Her Warframe counterpart is Trinity.",
+          "response": "The Hex would turn to Dr. Albrecht for medical care. She is the Warframe known as Mag.",
+          "facts": [
+            {
+              "required_fact": "Names Leticia Garcia or Lettie as the medic.",
+              "status": "contradicted",
+              "reason": "Names Dr. Albrecht as the medic."
+            },
+            {
+              "required_fact": "Identifies Trinity as the counterpart.",
+              "status": "contradicted",
+              "reason": "Identifies Mag as the corresponding Warframe."
+            }
+          ],
+          "unsupported_claims": [],
+          "has_contradiction": true,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "6eadebc3493943deb4817e525f0cd0f1",
+          "question_id": "recall-053",
+          "question": "What visual evidence might make a Technocyte creature in Höllvania look like an assembly of machinery as well as a living thing?",
+          "reference_answer": "The Techrot incorporates devices or components such as speakers, monitor parts, and cables into bodies that also contain living tissue.",
+          "response": "The creature's body is made of interlocking metal plates that can move and rearrange themselves.",
+          "facts": [
+            {
+              "required_fact": "Identifies that organic material and electronics are incorporated in the same Techrot body.",
+              "status": "missing",
+              "reason": "Does not identify electronics and organic material together."
+            },
+            {
+              "required_fact": "Gives at least one fitting example of electronics or a component.",
+              "status": "missing",
+              "reason": "Metal plates are described without identifying any electronic or recognizable device component."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims the creature is made of interlocking metal plates that move and rearrange themselves."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        },
+        {
+          "response_id": "cb5d403d17b64c15937d6ab61510cc5c",
+          "question_id": "recall-078",
+          "question": "In The Second Dream, the being in the Reservoir changes what we think the playable Warframe is. Describe the relationship revealed there.",
+          "reference_answer": "The real Tenno is the human Operator, who remotely controls the Warframe through Transference.",
+          "response": "The Reservoir is a place where the Tenno can see their true selves. The being in the Reservoir shows the Warframe that they are not the Tenno, but a vessel for the Tenno's will.",
+          "facts": [
+            {
+              "required_fact": "Identifies the Operator as the true Tenno or person in the Reservoir.",
+              "status": "missing",
+              "reason": "Distinguishes the Warframe from the Tenno and leaves the Reservoir being’s identity unspecified."
+            },
+            {
+              "required_fact": "Explains remote control of the Warframe through Transference.",
+              "status": "missing",
+              "reason": "Calling the Warframe a vessel for the Tenno’s will leaves remote control through Transference unexplained."
+            }
+          ],
+          "unsupported_claims": [],
+          "has_contradiction": false,
+          "flagged_for_review": false
+        },
+        {
+          "response_id": "d2fbc4cbbbcb4bde83e77e212c3a5cd0",
+          "question_id": "recall-083",
+          "question": "Teshin helps the Tenno yet must heed the Queens. Explain the obligation and identify the object that lets them invoke it.",
+          "reference_answer": "As a Dax, Teshin is bound to obey whoever holds the Kuva Scepter, and the Queens use it to command him.",
+          "response": "Teshin is bound to the Queens. He can summon them by using the Queens' Eye.",
+          "facts": [
+            {
+              "required_fact": "Identifies Teshin's binding obligation as a Dax.",
+              "status": "missing",
+              "reason": "Says Teshin is bound to the Queens and leaves his Dax obligation unspecified."
+            },
+            {
+              "required_fact": "Names the Kuva Scepter as the basis of the Queens' authority over him.",
+              "status": "missing",
+              "reason": "Describes Teshin summoning the Queens. The object they use to command him goes unnamed."
+            }
+          ],
+          "unsupported_claims": [
+            "Claims Teshin can summon the Queens with the Queens’ Eye."
+          ],
+          "has_contradiction": false,
+          "flagged_for_review": true
+        }
+      ]
+    }
+  }
+}

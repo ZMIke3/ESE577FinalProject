@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+# Match the tested Windows CUDA build. Other runtimes can keep compatible PyTorch.
+torch==2.11.0+cu128 ; platform_system == "Windows" and platform_machine == "AMD64"
+torch>=2.6 ; platform_system != "Windows" or platform_machine != "AMD64"
+
+transformers==5.26.0
+accelerate==1.16.0
+bitsandbytes==0.50.2
+peft==0.22.0
+ipykernel>=6.29,<8

@@ -2,7 +2,7 @@
 
 ESE 577 Final Project (Fall 2026), Finetuning a Domain-Specific Chatbot
 
-> **Status:** In progress. Baseline evaluation and LoRA setup work. The training loop is still being debugged.
+> **Status:** The notebook runs end to end. Held-out accuracy is tracked at baseline and after each epoch.
 > **Final report due:** Monday, December 7, 2026, 11:59 pm
 
 **Group members:** _TODO: add names_
@@ -36,26 +36,39 @@ The pairs are built with `tokenizer.apply_chat_template`, so the training text e
 
 ## Setup
 
-Runs in Google Colab on a **T4 GPU** (Runtime → Change runtime type → T4 GPU).
+1. Use a Python environment with access to an NVIDIA GPU. The requirements file selects CUDA 12.8 PyTorch on x86-64 Windows and accepts compatible PyTorch installations on other runtimes.
+2. From the repository root, install the notebook dependencies and the Jupyter kernel.
 
-1. Accept the model's terms on Hugging Face (the Mistral repos are gated).
-2. Create a Hugging Face access token. In Colab, click the 🔑 **Secrets** icon in the left sidebar, add a secret named `HF_TOKEN` with the token as its value, and turn on notebook access.
-   **Never paste the token into the notebook or commit it to this repo.**
-3. Install the dependencies:
+   ```sh
+   python -m pip install -r requirements.txt
    ```
-   pip install "bitsandbytes>=0.46.1" accelerate transformers peft langchain-huggingface
-   ```
-   Restart the session once after installing.
-4. Run `ESE_577_Project.ipynb` from top to bottom. The LoRA cell must only run **once** per session (see Known issues).
 
-### Main libraries
+3. Open the notebook with that kernel and run from the repository root so it can import the evaluation script and read the files under `data/`. In Colab, put the repo files in the working directory of a GPU runtime.
+4. Run all cells in order. Restart the kernel for a fresh run. Each run writes metrics and epoch adapters to a new directory under `artifacts/warframe-lora/`. To use a custom path, set `WARFRAME_OUTPUT_DIR` to a directory that does not exist yet.
 
-| Library | Purpose |
-|---|---|
-| `transformers` | Model, tokenizer, chat template, generation pipeline |
-| `bitsandbytes` | 4-bit NF4 quantization |
-| `peft` | LoRA adapters |
-| `langchain-huggingface` | `ChatHuggingFace` wrapper used for chatting with the model |
+### Compare datasets at a fixed step budget
+
+Use `WARFRAME_TRAIN_FILE` to select `data/train.jsonl` or `data/train_expanded.jsonl`. Set `WARFRAME_MAX_STEPS=104` for both runs so each gets 104 optimizer updates. Set the variables before starting each fresh kernel.
+
+The notebook evaluates the original topic holdout and the recall questions separately. Each set reports accuracy with its original option order and by pooling scores across four cyclic option orders. Recall also reports separate scores for questions whose linked training rows were seen or unseen at that checkpoint. The baseline runs with the prepared model and the adapter disabled.
+
+### Review open-ended answers
+
+The notebook generates greedy answers to the eight open-ended recall questions for the base model and each saved epoch with the same 96-token limit. It writes `open_ended_blind.jsonl` with shuffled anonymous answers, references, and factual rubrics. Keep `open_ended_key.json` separate until grading is complete.
+
+To review adapters from earlier runs together, pass their checkpoint directories to the generator.
+
+```sh
+python open_ended_eval.py --output-dir evaluation/new_review --adapter original=path/to/epoch-1 --adapter expanded=path/to/another/epoch-1
+```
+
+Grade each expected fact as `correct`, `missing`, or `contradicted` and record a reason. Flag extra unsupported factual claims separately. In the judgments JSONL, each row contains the same `response_id`, a `facts` array of objects with `status` and `reason` in rubric order, and an `unsupported_claims` array. Ask a teammate to audit the judgments before unblinding. Aggregate the results once judgments are finalized.
+
+```sh
+python score_open_ended.py evaluation/new_review/open_ended_blind.jsonl evaluation/new_review/open_ended_judgments.jsonl evaluation/new_review/open_ended_key.json --output evaluation/new_review/open_ended_summary.json
+```
+
+The pilot in `evaluation/open_ended_v1/` compares the base model, the original dataset at 104 updates, and the expanded dataset at 104 and 261 updates. Two AI graders reviewed the anonymous answers before aggregation. The judgments and per-question summary are available for a teammate audit.
 
 ---
 
@@ -70,7 +83,7 @@ Runs in Google Colab on a **T4 GPU** (Runtime → Change runtime type → T4 GPU
 | LoRA target modules | `q_proj`, `k_proj`, `v_proj`, `o_proj` (attention projections) |
 | Trainable parameters | **6,815,744 of 7,254,839,296 (0.094%)** |
 | Loss | Next-token NLL, computed on **answer tokens only** (prompt tokens masked with `-100`) |
-| Generation | `max_new_tokens=256`, `repetition_penalty=1.1`, greedy decoding |
+| Generation | Up to 96 new tokens, greedy decoding |
 
 ---
 
@@ -98,50 +111,19 @@ We asked the untuned model 8 questions in the instruct format. Main findings:
 
 **Takeaway:** The base model is confident but unreliable on older lore, and it either hallucinates or admits it doesn't know post-2023 content. This confirms that the domain is a good fit for the project.
 
-**3. Data formatting and tokenization (small test set)**
-- 8 hand-written Q&A pairs, one for each baseline question.
-- Converted to chat format with `apply_chat_template`.
-- Tokenized, with label masking so the loss only counts the answer:
-  `labels = [-100] * len(prompt_tokens) + full_tokens[len(prompt_tokens):]`
-
-**4. LoRA adapter**
-- `LoraConfig` created and applied with `get_peft_model`; trainable parameters checked (0.094%).
-
-### 🔧 In progress: training loop
-
-The loop in the notebook does not run yet. Known bugs:
-
-- [ ] **`ValueError: expected sequence of length 139 at dim 1 (got 150)`**: `torch.tensor(tk["attention_mask"])` tries to turn *all* examples (which have different lengths) into one tensor. Select the single example first, then convert: `torch.tensor(tk["attention_mask"][i])`.
-- [ ] `labels_tokens[i]` is a Python list, so `.unsqueeze` fails. Convert it with `torch.tensor(...)` first.
-- [ ] `model_peft(example, labels)` passes `labels` as the second **positional** argument, which is `attention_mask`. Use keyword arguments: `model_peft(input_ids=..., attention_mask=..., labels=...)`.
-- [ ] Use `outputs.loss` directly. Hugging Face already computes the shifted cross-entropy, so the separate `nn.CrossEntropyLoss` isn't needed. Also fix the typo `loss.backwards()` → `.backward()`.
-- [ ] Learning rate `0.01` is far too high for LoRA. Use about `2e-4`.
-- [ ] The optimizer should only receive trainable parameters: `[p for p in model_peft.parameters() if p.requires_grad]`.
-- [ ] Call `prepare_model_for_kbit_training(model)` before `get_peft_model` (it's imported but never called), and set `model.config.use_cache = False` during training.
-- [ ] Print the average loss per epoch, and check that it decreases on the small set (overfitting is expected and is the sanity check).
-- [ ] After training: switch to `model.eval()` and `use_cache = True`, ask the same 8 questions again, and compare with the baseline.
+**3. Training and numerical evaluation**
+- The original training file contains 104 source-linked Q&As. The expanded file preserves those rows and adds 157 more.
+- The evaluations use 24 questions on held-out topics and a 40-question recall set, with 32 multiple-choice items and eight open-ended prompts.
+- The tokenizer renders prompts and answers from each row. Training masks the prompt tokens and updates only the LoRA weights.
+- The evaluation scores the four candidate answer letters on the base model and at the end of each epoch. Per-question scores and adapter checkpoints are saved locally.
 
 ---
 
 ## Still to do
 
-### Data processing (full dataset)
-- [ ] Collect source text for the domain: wiki pages, transcribed quest dialogue, and **our own data** (notes, build guides, clan Discord with permission). The spec requires including some of our own private data.
-- [ ] Split the text into self-contained paragraphs.
-- [ ] Generate **at least 100 Q&A pairs**: by hand, synthetically with Gemini 2.5 Flash (one insightful Q&A per paragraph), or a mix. Record which method was used and its pros and cons for the report.
-- [ ] Build a **validation set** of multiple-choice questions from **different paragraphs** than the training set, so there's no overlap.
-- [ ] Save the datasets to files (e.g. JSONL) so they don't need to be regenerated.
-
-### Finetuning
-- [ ] Generalize the training loop to the full dataset (shuffling; optionally batching with padding and `-100` on pad labels).
-- [ ] Train for around 10 epochs, and save LoRA adapter checkpoints to Google Drive (Colab sessions time out).
-- [ ] Optional experiment: compare attention-only target modules with `"all-linear"`, or different values of `r`.
-
-### Numerical evaluation
-- [ ] Write an MCQ evaluation function: prompt with the question and options A–D, parse the model's answer into a class, and compute accuracy.
-- [ ] Run it **before training** (baseline), then every few epochs during training.
-- [ ] Plot validation accuracy (and training loss) against epoch for the report.
-- [ ] Ideas noted so far: F1 / answer-overlap scores, probability assigned to the correct answer.
+- [ ] Include the group's own non-sensitive source material and describe how the dataset was made.
+- [ ] Review the saved open-ended responses against their factual rubrics.
+- [ ] Plot validation accuracy and training loss for the report.
 
 ### Human evaluation (after training)
 - [ ] Chat with the finetuned model on training and **held-out** questions.
@@ -162,9 +144,6 @@ The loop in the notebook does not run yet. Known bugs:
 ## Open questions and known issues
 
 - **Model version:** the spec lists Mistral-7B v0.1, Instruct-v0.1 and Instruct-v0.2; other models must be proposed. We currently use **Instruct-v0.3**. Either confirm with the instructor or switch to `Mistral-7B-Instruct-v0.2` (the code change is one line).
-- **PEFT applied twice:** the notebook showed `You are trying to modify a model with PEFT for a second time`, from rerunning the LoRA cell. Restart the runtime and run the cells top to bottom once.
-- **Upgrading torch:** the `%pip install -U torch torchvision torchaudio` cell can break Colab's CUDA setup. Remove it unless it's needed.
-- **Fact-checking:** the hand-written answers should be checked against the source material before they're used as ground truth.
 
 ---
 
@@ -172,11 +151,20 @@ The loop in the notebook does not run yet. Known bugs:
 
 ```
 .
-├── ESE_577_Project.ipynb   # Main Colab notebook: loading, baseline eval, LoRA, training
+├── ESE_577_Project.ipynb   # Model loading, training, and evaluation
+├── open_ended_eval.py      # Generate blind answers from adapter checkpoints
+├── score_open_ended.py     # Score the completed rubric judgments
+├── evaluation/open_ended_v1/  # Saved pilot answers, judgments, key, and scores
+├── requirements.txt
+├── data/
+│   ├── train.jsonl
+│   ├── train_expanded.jsonl
+│   ├── validation.jsonl
+│   └── recall_validation.jsonl
 └── README.md
 ```
 
-_Planned: `data/` (source text, train/val JSONL), `scripts/` (data processing, Q&A generation, plotting), `report/`._
+_Notebook runs write to `artifacts/` by default._
 
 ---
 
