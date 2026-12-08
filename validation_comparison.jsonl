@@ -1,0 +1,3 @@
+{"model": "Base Mistral", "correct": 27, "total": 46, "accuracy": 0.5869565217391305}
+{"model": "LoRA", "correct": 32, "total": 46, "accuracy": 0.6956521739130435}
+{"model": "Base Mistral + RAG", "correct": 34, "total": 46, "accuracy": 0.7391304347826086}

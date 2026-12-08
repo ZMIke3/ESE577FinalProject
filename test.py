@@ -4,6 +4,7 @@ from typing import List
 from transformers import BitsAndBytesConfig, AutoTokenizer, AutoModelForCausalLM, set_seed
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training, PeftModel
 from toolkit import query_model, save_to_jsonl, validate, get_test_val_dataloader
+from rag import LoreIndex, rag_prompt
 import argparse
 set_seed(42)
 
@@ -32,15 +33,33 @@ model.config.use_cache = True
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--val_set",  default="val.jsonl")
+    parser.add_argument("--source_dir", default="/content/drive/MyDrive/warframe_qa/sources")
     args = parser.parse_args()
+    index = LoreIndex(args.source_dir)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    valloader = get_test_val_dataloader(args.val_set, tokenizer, 1, False)
+    plain_loader = get_test_val_dataloader(args.val_set, tokenizer, 1, False)
+    rag_loader = get_test_val_dataloader(args.val_set, tokenizer, 1, False, retriever=index)
+    lora_acc = validate(model, plain_loader, device, 0)
+    results_dir = "/content/drive/MyDrive/warframe_qa"
+    save_to_jsonl(f"{results_dir}/val_acc_posttrain_best_adapter.jsonl", [lora_acc])
 
-    val_acc = [validate(model, valloader, device, 0)]
+    with model.disable_adapter():
+        base_acc = validate(model, plain_loader, device, 0)
+        rag_acc = validate(model, rag_loader, device, 0)
 
-    save_to_jsonl("/content/drive/MyDrive/warframe_qa/val_acc_posttrain_best_adapter.jsonl", val_acc)
+    total = len(plain_loader.dataset)
+    summary = []
+    for name, accuracy in [
+        ("Base Mistral", base_acc),
+        ("LoRA", lora_acc),
+        ("Base Mistral + RAG", rag_acc),
+    ]:
+        correct = round(accuracy * total)
+        print(f"{name}: {correct}/{total} ({accuracy:.1%})")
+        summary.append({"model": name, "correct": correct, "total": total, "accuracy": accuracy})
+    save_to_jsonl(f"{results_dir}/validation_comparison.jsonl", summary)
 
     prompts = [
         "Who is the Lotus in Warframe?",
@@ -74,6 +93,14 @@ def main():
     save_to_jsonl("/content/drive/MyDrive/warframe_qa/human_eval_posttrain_not_held_out.jsonl", results)
 
     save_to_jsonl("/content/drive/MyDrive/warframe_qa/human_eval_posttrain_held_out.jsonl", _results)
+
+    with model.disable_adapter():
+        for row in _results:
+            chunks = index.retrieve(row["question"])
+            row["retrieved_chunks"] = chunks
+            row["rag_answer"] = query_model(model, tokenizer, rag_prompt(row["question"], chunks))
+
+    save_to_jsonl("/content/drive/MyDrive/warframe_qa/rag_comparison.jsonl", _results)
 
 if __name__ == "__main__":
     main()

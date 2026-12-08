@@ -85,10 +85,16 @@ def train_dataset(datafile, tokenizer):
 
     return tokenized_text["input_ids"], labels, tokenized_text["attention_mask"]
 
-def test_val_dataset(datafile, tokenizer):
+def test_val_dataset(datafile, tokenizer, retriever=None):
     data = get_dataset(datafile)
-
-    pairs = [[{"role": "user", "content": format_mcq(qa)},] for qa in data] 
+    pairs = []
+    for item in data:
+        prompt = format_mcq(item)
+        if retriever is not None:
+            chunks = retriever.retrieve(item["question"])
+            context = "\n\n".join(chunk["text"] for chunk in chunks)
+            prompt = f"Use only the context below.\n\nContext:\n{context}\n\n{prompt}"
+        pairs.append([{"role": "user", "content": prompt}])
 
     answers = [qa["answer"] for qa in data]
 
@@ -118,8 +124,8 @@ def get_train_dataloader(datafile, tokenizer, batch_size, shuffle):
 
     return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, collate_fn=collate_fn)
 
-def get_test_val_dataloader(datafile, tokenizer, batch_size, shuffle):
-    inputs, attn_mask, answers = test_val_dataset(datafile, tokenizer)
+def get_test_val_dataloader(datafile, tokenizer, batch_size, shuffle, retriever=None):
+    inputs, attn_mask, answers = test_val_dataset(datafile, tokenizer, retriever)
 
     dataset = mcq_test_val_dataset(inputs, attn_mask, answers)
 

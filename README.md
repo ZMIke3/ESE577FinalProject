@@ -16,6 +16,8 @@ Validation accuracy went from **56.5%** before training to a best of **71.7%** a
 
 - `run.py`: trains the model and evaluates it before and during training
 - `test.py`: evaluates the best saved model
+- `rag.py` splits original lore documents into paragraphs, subdivides long paragraphs to fit the MiniLM encoder, and retrieves the three closest chunks by cosine similarity.
+- For each of eight held-out prompts, `test.py` saves the LoRA answer (`answer`), source passages and scores (`retrieved_chunks`), and base Mistral response with retrieval (`rag_answer`) in `rag_comparison.jsonl`.
 - `toolkit.py`, `dataset.py`: data loading, training and evaluation code
 - `train.jsonl`, `val.jsonl`, `test.jsonl`: the datasets
 - `report/`: the final report
@@ -29,10 +31,12 @@ from google.colab import drive
 drive.mount("/content/drive")
 ```
 
+Place the original lore texts used to create the Q&A pairs in `My Drive/warframe_qa/sources/` as UTF-8 .txt or .md files. Include `rag.py` alongside `test.py` in the Colab upload. If Drive already contains the trained `best_adapter/`, you can skip training and run only `test.py`.
+
 Then install the dependencies and run the scripts:
 
 ```
-pip install transformers peft bitsandbytes accelerate matplotlib
+pip install transformers peft bitsandbytes accelerate matplotlib sentence-transformers
 python run.py
 python test.py
 ```
